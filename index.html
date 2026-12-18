@@ -633,12 +633,13 @@
                     const data = await res.json();
                     if (data.success) {
                         log.innerText = "Scan QR to Download!";
+                        // Fix QR Rendering Issue: Show container BEFORE rendering QR and use full HEX color
+                        document.getElementById('qr-box').style.display = 'block';
                         document.getElementById('qrcode').innerHTML = "";
                         new QRCode(document.getElementById("qrcode"), { 
                             text: data.data.url, width: 110, height: 110, 
-                            colorDark : "#4A3E31", colorLight : "#FFF" 
+                            colorDark : "#4A3E31", colorLight : "#FFFFFF" 
                         });
-                        document.getElementById('qr-box').style.display = 'block';
                     }
                 } catch (err) { log.innerText = "Upload Failed (Save manually)"; }
             }
