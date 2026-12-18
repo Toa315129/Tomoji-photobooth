@@ -639,7 +639,7 @@
                     const fd = new FormData();
                     fd.append("image", base64Data);
 
-                    const res = await fetch(`https://api.imgbb.com/1/upload?key=${encodeURIComponent(API_KEY)}`, {
+                    const res = await fetch(`https://api.imgbb.com/1/upload?expiration=600&key=${encodeURIComponent(API_KEY)}`, {
                         method: "POST",
                         body: fd
                     });
@@ -651,7 +651,7 @@
                         throw new Error(`HTTP ${res.status}: Invalid response from ImgBB`);
                     }
 
-                    if (res.ok && data && data.success && data.data && data.data.url) {
+                    if (res.ok && data && data.success && data.status === 200 && data.data && data.data.url) {
                         const imageUrl = data.data.url;
                         log.innerText = "Scan QR to Download!";
                         qrBox.style.display = 'block';
